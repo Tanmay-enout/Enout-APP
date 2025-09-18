@@ -7,6 +7,7 @@ export default function AuthLayout() {
         headerShown: false,
       }}
     >
+      <Stack.Screen name="index" />
       <Stack.Screen name="email" />
       <Stack.Screen name="otp" />
       <Stack.Screen name="not-invited" />

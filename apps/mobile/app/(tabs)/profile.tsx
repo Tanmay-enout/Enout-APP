@@ -7,12 +7,9 @@ import {
   Alert,
 } from 'react-native';
 import { router } from 'expo-router';
-import useAuthStore from '../../stores/auth';
 
 export default function ProfileScreen() {
-  const { email, logout } = useAuthStore();
-
-  const handleLogout = async () => {
+  const handleLogout = () => {
     Alert.alert(
       'Logout',
       'Are you sure you want to logout?',
@@ -21,13 +18,8 @@ export default function ProfileScreen() {
         {
           text: 'Logout',
           style: 'destructive',
-          onPress: async () => {
-            try {
-              await logout();
-              router.replace('/(auth)/email');
-            } catch (error) {
-              console.error('Logout error:', error);
-            }
+          onPress: () => {
+            router.replace('/(auth)/email');
           },
         },
       ]
@@ -41,12 +33,10 @@ export default function ProfileScreen() {
       <View style={styles.content}>
         <View style={styles.profileCard}>
           <View style={styles.avatar}>
-            <Text style={styles.avatarText}>
-              {email ? email.charAt(0).toUpperCase() : 'U'}
-            </Text>
+            <Text style={styles.avatarText}>U</Text>
           </View>
           
-          <Text style={styles.email}>{email || 'No email'}</Text>
+          <Text style={styles.email}>user@example.com</Text>
         </View>
 
         <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>

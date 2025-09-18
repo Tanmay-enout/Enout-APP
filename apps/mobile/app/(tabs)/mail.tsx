@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
+import { router } from 'expo-router';
 import { api } from '../../src/api/client';
 
 interface Message {
@@ -36,8 +37,15 @@ export default function MailScreen() {
     fetchMessages();
   }, []);
 
+  const handleMessagePress = (messageId: string) => {
+    router.push({ pathname: '/message-detail', params: { messageId } });
+  };
+
   const renderMessage = ({ item }: { item: Message }) => (
-    <TouchableOpacity style={styles.messageCard}>
+    <TouchableOpacity 
+      style={styles.messageCard}
+      onPress={() => handleMessagePress(item.id)}
+    >
       <View style={styles.messageHeader}>
         <Text style={[styles.subject, !item.read && styles.unread]}>
           {item.subject}

@@ -62,6 +62,12 @@ export default function AuthEmailScreen() {
       setEmail(data.email);
       setInvited(invited);
       
+      if (!invited) {
+        // Not invited, go to not-invited screen
+        router.push('/(auth)/not-invited');
+        return;
+      }
+      
       // Request OTP
       await mobileApi.requestOtp(data.email);
       

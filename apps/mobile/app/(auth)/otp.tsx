@@ -28,7 +28,8 @@ export default function OTPScreen() {
       if (otp === '123456' || otp === '12345') {
         // Mock tokens
         await setTokens('mock-access-token', 'mock-refresh-token');
-        router.replace('/(tasks)');
+        // Navigate to invite screen
+        router.replace('/invite');
       } else {
         Alert.alert('Error', 'Invalid verification code');
       }

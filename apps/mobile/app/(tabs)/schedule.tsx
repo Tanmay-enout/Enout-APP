@@ -7,7 +7,9 @@ import {
   ActivityIndicator,
   Alert,
   RefreshControl,
+  TouchableOpacity,
 } from 'react-native';
+import { router } from 'expo-router';
 import { api } from '../../src/api/client';
 
 interface Event {
@@ -47,8 +49,15 @@ export default function ScheduleScreen() {
     fetchEvents();
   };
 
+  const handleEventPress = (eventId: string) => {
+    router.push({ pathname: '/event-detail', params: { eventId } });
+  };
+
   const renderEvent = ({ item }: { item: Event }) => (
-    <View style={styles.eventCard}>
+    <TouchableOpacity 
+      style={styles.eventCard}
+      onPress={() => handleEventPress(item.id)}
+    >
       <Text style={styles.eventTitle}>{item.title}</Text>
       {item.description && (
         <Text style={styles.eventDescription}>{item.description}</Text>
@@ -59,7 +68,7 @@ export default function ScheduleScreen() {
       {item.location && (
         <Text style={styles.eventLocation}>{item.location}</Text>
       )}
-    </View>
+    </TouchableOpacity>
   );
 
   if (loading) {

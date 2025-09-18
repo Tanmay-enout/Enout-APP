@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -7,7 +7,6 @@ import {
   ScrollView,
 } from 'react-native';
 import { router } from 'expo-router';
-import useAuthStore from '../../stores/auth';
 
 interface Task {
   id: string;
@@ -18,39 +17,46 @@ interface Task {
 }
 
 export default function TasksScreen() {
-  const { tasks } = useAuthStore();
-
-  const taskList: Task[] = [
+  const [tasks, setTasks] = useState([
     {
       id: 'idUpload',
       title: 'Upload ID Document',
       description: 'Upload your passport or driver\'s license',
-      completed: tasks.idUpload.status === 'completed',
+      completed: false,
       route: '/(tasks)/id-upload',
     },
     {
       id: 'registrationForm',
       title: 'Complete Registration Form',
       description: 'Fill out your personal information',
-      completed: tasks.registrationForm.status === 'completed',
+      completed: false,
       route: '/(tasks)/registration-form',
     },
     {
       id: 'phone',
       title: 'Verify Phone Number',
       description: 'Verify your phone number with OTP',
-      completed: tasks.phone.status === 'completed',
+      completed: false,
       route: '/(tasks)/phone-verification',
     },
-  ];
+  ]);
 
-  const completedTasks = taskList.filter(task => task.completed).length;
-  const allCompleted = completedTasks === taskList.length;
+  const completedTasks = tasks.filter(task => task.completed).length;
+  const allCompleted = completedTasks === tasks.length;
 
-  const handleTaskPress = (task: Task) => {
-    if (!task.completed) {
+  const handleTaskPress = (taskId: string) => {
+    const task = tasks.find(t => t.id === taskId);
+    if (task && !task.completed) {
       router.push(task.route as any);
     }
+  };
+
+  const handleComplete = (taskId: string) => {
+    setTasks(prev => prev.map(task => 
+      task.id === taskId 
+        ? { ...task, completed: true }
+        : task
+    ));
   };
 
   const handleContinue = () => {
@@ -62,7 +68,7 @@ export default function TasksScreen() {
       <View style={styles.header}>
         <Text style={styles.title}>Complete Your Setup</Text>
         <Text style={styles.subtitle}>
-          {completedTasks} of {taskList.length} tasks completed
+          {completedTasks} of {tasks.length} tasks completed
         </Text>
       </View>
 
@@ -71,21 +77,21 @@ export default function TasksScreen() {
           <View 
             style={[
               styles.progressFill,
-              { width: `${(completedTasks / taskList.length) * 100}%` }
+              { width: `${(completedTasks / tasks.length) * 100}%` }
             ]} 
           />
         </View>
       </View>
 
       <View style={styles.tasksList}>
-        {taskList.map((task) => (
+        {tasks.map((task) => (
           <TouchableOpacity
             key={task.id}
             style={[
               styles.taskCard,
               task.completed && styles.taskCardCompleted,
             ]}
-            onPress={() => handleTaskPress(task)}
+            onPress={() => handleTaskPress(task.id)}
             disabled={task.completed}
           >
             <View style={styles.taskContent}>

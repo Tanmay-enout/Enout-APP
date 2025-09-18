@@ -1,10 +1,13 @@
-import React, { useEffect } from 'react';
-import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, Text, StyleSheet, ActivityIndicator, TouchableOpacity } from 'react-native';
 import { router } from 'expo-router';
 import { session } from '../src/auth/session';
 import { api } from '../src/api/client';
+import { USE_MOBILE_MOCKS } from '../src/config/flags';
 
 export default function SplashScreen() {
+  const [tapCount, setTapCount] = useState(0);
+
   useEffect(() => {
     const initializeApp = async () => {
       try {
@@ -40,12 +43,34 @@ export default function SplashScreen() {
     initializeApp();
   }, []);
 
+  const handleLogoTap = () => {
+    if (!USE_MOBILE_MOCKS) return;
+    
+    const newTapCount = tapCount + 1;
+    setTapCount(newTapCount);
+    
+    if (newTapCount >= 5) {
+      // Reset tap count and navigate to DevQA
+      setTapCount(0);
+      router.push('/dev-qa');
+    }
+  };
+
   return (
     <View style={styles.container}>
-      <View style={styles.logoContainer}>
+      <TouchableOpacity 
+        style={styles.logoContainer}
+        onPress={handleLogoTap}
+        activeOpacity={0.8}
+      >
         <Text style={styles.logo}>Enout</Text>
         <Text style={styles.tagline}>Event Management</Text>
-      </View>
+        {USE_MOBILE_MOCKS && tapCount > 0 && (
+          <Text style={styles.tapHint}>
+            Tap {5 - tapCount} more times for DevQA
+          </Text>
+        )}
+      </TouchableOpacity>
       
       <View style={styles.loadingContainer}>
         <ActivityIndicator size="large" color="#007AFF" />
@@ -85,4 +110,11 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '300',
   },
+  tapHint: {
+    color: 'rgba(255, 255, 255, 0.6)',
+    fontSize: 12,
+    marginTop: 8,
+    fontStyle: 'italic',
+  },
 });
+
