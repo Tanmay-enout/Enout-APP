@@ -1,16 +1,10 @@
 import React, { useEffect } from 'react';
 import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { RootStackParamList } from '../../types/navigation';
-import { session } from '../auth/session';
-import { api } from '../api/client';
-
-type SplashScreenNavigationProp = NativeStackNavigationProp<RootStackParamList, 'Splash'>;
+import { router } from 'expo-router';
+import { session } from '../src/auth/session';
+import { api } from '../src/api/client';
 
 export default function SplashScreen() {
-  const navigation = useNavigation<SplashScreenNavigationProp>();
-
   useEffect(() => {
     const initializeApp = async () => {
       try {
@@ -22,7 +16,7 @@ export default function SplashScreen() {
         
         if (!hasTokens) {
           // No tokens, go to auth
-          navigation.replace('AuthEmail');
+          router.replace('/(auth)/email');
           return;
         }
 
@@ -30,21 +24,21 @@ export default function SplashScreen() {
         try {
           await api.getMe();
           // Tokens are valid, go to main app
-          navigation.replace('Main');
+          router.replace('/(tabs)/schedule');
         } catch (error) {
           // Tokens are invalid, clear them and go to auth
           await session.clearTokens();
-          navigation.replace('AuthEmail');
+          router.replace('/(auth)/email');
         }
       } catch (error) {
         console.error('Splash initialization error:', error);
         // On any error, go to auth
-        navigation.replace('AuthEmail');
+        router.replace('/(auth)/email');
       }
     };
 
     initializeApp();
-  }, [navigation]);
+  }, []);
 
   return (
     <View style={styles.container}>
