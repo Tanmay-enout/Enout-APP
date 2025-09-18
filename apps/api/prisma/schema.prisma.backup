@@ -1,0 +1,132 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// SQLite doesn't support enums, so we use String with validation in the application
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  role         String @default("ATTENDEE") // ADMIN, HR, ATTENDEE
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  refreshTokens RefreshToken[]
+  eventAttendees EventAttendee[]
+
+  @@map("users")
+}
+
+model Event {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  startDate   DateTime
+  endDate     DateTime
+  timezone    String   @default("UTC")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  attendees EventAttendee[]
+
+  @@map("events")
+}
+
+model EventAttendee {
+  id          String         @id @default(cuid())
+  eventId     String
+  inviteEmail String
+  firstName   String?
+  phone       String?
+  countryCode String?
+  userId      String?
+  status      String @default("INVITED") // INVITED, ACCEPTED, DECLINED
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user  User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  roomAssignments RoomAssignment[]
+
+  @@map("event_attendees")
+}
+
+model OTP {
+  id        String    @id @default(cuid())
+  email     String
+  hash      String
+  expiresAt DateTime
+  usedAt    DateTime?
+  attempts  Int       @default(0)
+  createdAt DateTime  @default(now())
+
+  @@map("otps")
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("refresh_tokens")
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  subject   String
+  body      String
+  createdAt DateTime @default(now())
+  read      Boolean  @default(false)
+
+  @@map("messages")
+}
+
+model BroadcastMessage {
+  id           String   @id @default(cuid())
+  subject      String
+  body         String
+  recipientIds String   // JSON string of recipient IDs
+  attachments  String   @default("[]") // JSON string of attachment URLs
+  sentAt       DateTime @default(now())
+  createdBy    String   // Admin user ID
+  
+  @@map("broadcast_messages")
+}
+
+model Room {
+  id        String @id @default(cuid())
+  name      String
+  category  String
+  maxGuests Int
+
+  roomAssignments RoomAssignment[]
+
+  @@map("rooms")
+}
+
+model RoomAssignment {
+  id          String   @id @default(cuid())
+  roomId      String
+  attendeeId  String
+  createdAt   DateTime @default(now())
+
+  room     Room          @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  attendee EventAttendee @relation(fields: [attendeeId], references: [id], onDelete: Cascade)
+
+  @@map("room_assignments")
+}

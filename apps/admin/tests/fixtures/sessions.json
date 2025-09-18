@@ -1,0 +1,43 @@
+[
+  {
+    "id": "session-1",
+    "eventId": "event-1",
+    "title": "Opening Keynote",
+    "description": "Welcome and opening remarks",
+    "start": "2024-06-15T09:00:00Z",
+    "end": "2024-06-15T10:00:00Z",
+    "location": "Main Hall",
+    "track": "General",
+    "color": "#3B82F6",
+    "createdAt": "2024-01-15T10:00:00Z",
+    "updatedAt": "2024-01-15T10:00:00Z"
+  },
+  {
+    "id": "session-2",
+    "eventId": "event-1",
+    "title": "React Best Practices",
+    "description": "Learn the latest React patterns and best practices",
+    "start": "2024-06-15T10:30:00Z",
+    "end": "2024-06-15T11:30:00Z",
+    "location": "Room A",
+    "track": "Frontend",
+    "color": "#10B981",
+    "createdAt": "2024-01-15T10:00:00Z",
+    "updatedAt": "2024-01-15T10:00:00Z"
+  },
+  {
+    "id": "session-3",
+    "eventId": "event-1",
+    "title": "Node.js Performance",
+    "description": "Optimizing Node.js applications for production",
+    "start": "2024-06-15T14:00:00Z",
+    "end": "2024-06-15T15:00:00Z",
+    "location": "Room B",
+    "track": "Backend",
+    "color": "#F59E0B",
+    "createdAt": "2024-01-15T10:00:00Z",
+    "updatedAt": "2024-01-15T10:00:00Z"
+  }
+]
+
+

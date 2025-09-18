@@ -1,0 +1,62 @@
+{
+  "drafts": [
+    {
+      "id": "broadcast-1",
+      "subject": "Welcome to Tech Conference 2024",
+      "body": "We're excited to have you join us for this year's conference!",
+      "createdAt": "2024-06-10T10:00:00Z",
+      "updatedAt": "2024-06-10T10:00:00Z",
+      "status": "DRAFT",
+      "attachments": [],
+      "audience": {
+        "type": "all"
+      },
+      "recipients": [],
+      "sentAt": null,
+      "deliveredCount": 0,
+      "failedCount": 0,
+      "totalCount": 0
+    }
+  ],
+  "sent": [
+    {
+      "id": "broadcast-2",
+      "subject": "Conference Reminder",
+      "body": "Don't forget about tomorrow's conference!",
+      "createdAt": "2024-06-14T09:00:00Z",
+      "updatedAt": "2024-06-14T09:00:00Z",
+      "status": "SENT",
+      "attachments": [
+        {
+          "name": "agenda.pdf",
+          "url": "/attachments/agenda.pdf"
+        }
+      ],
+      "audience": {
+        "type": "all"
+      },
+      "recipients": [
+        {
+          "id": "recipient-1",
+          "email": "john.doe@example.com",
+          "status": "delivered",
+          "sentAt": "2024-06-14T09:05:00Z",
+          "error": null
+        },
+        {
+          "id": "recipient-2",
+          "email": "jane.smith@example.com",
+          "status": "delivered",
+          "sentAt": "2024-06-14T09:05:00Z",
+          "error": null
+        }
+      ],
+      "sentAt": "2024-06-14T09:00:00Z",
+      "deliveredCount": 2,
+      "failedCount": 0,
+      "totalCount": 2
+    }
+  ]
+}
+
+

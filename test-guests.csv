@@ -1,0 +1,7 @@
+email,firstName,lastName,phone,company,status,notes
+john.doe@example.com,John,Doe,+1234567890,Acme Corp,INVITED,VIP guest
+jane.smith@example.com,Jane,Smith,+1987654321,Tech Inc,ACCEPTED,Speaker
+bob.wilson@example.com,Bob,Wilson,,Startup Co,INVITED,
+invalid-email,Invalid,User,,Bad Corp,INVITED,Invalid email format
+
+

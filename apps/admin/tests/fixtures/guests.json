@@ -1,0 +1,69 @@
+{
+  "attendees": [
+    {
+      "id": "guest-1",
+      "eventId": "event-1",
+      "inviteEmail": "john.doe@example.com",
+      "firstName": "John",
+      "lastName": "Doe",
+      "countryCode": "+1",
+      "phone": "555-0123",
+      "invitationStatus": "ACCEPTED",
+      "company": "Tech Corp",
+      "role": "Developer",
+      "tags": ["VIP", "Speaker"],
+      "rsvpStatus": "CONFIRMED",
+      "checkInStatus": "CHECKED_IN",
+      "notes": "Dietary restrictions: Vegetarian",
+      "checkedInAt": "2024-06-15T08:30:00Z",
+      "createdAt": "2024-01-15T10:00:00Z",
+      "updatedAt": "2024-06-15T08:30:00Z"
+    },
+    {
+      "id": "guest-2",
+      "eventId": "event-1",
+      "inviteEmail": "jane.smith@example.com",
+      "firstName": "Jane",
+      "lastName": "Smith",
+      "countryCode": "+1",
+      "phone": "555-0456",
+      "invitationStatus": "ACCEPTED",
+      "company": "Design Studio",
+      "role": "Designer",
+      "tags": ["Speaker"],
+      "rsvpStatus": "CONFIRMED",
+      "checkInStatus": "NOT_CHECKED_IN",
+      "notes": null,
+      "checkedInAt": null,
+      "createdAt": "2024-01-15T10:00:00Z",
+      "updatedAt": "2024-01-15T10:00:00Z"
+    },
+    {
+      "id": "guest-3",
+      "eventId": "event-1",
+      "inviteEmail": "bob.wilson@example.com",
+      "firstName": "Bob",
+      "lastName": "Wilson",
+      "countryCode": "+1",
+      "phone": "555-0789",
+      "invitationStatus": "INVITED",
+      "company": "Startup Inc",
+      "role": "Founder",
+      "tags": ["Investor"],
+      "rsvpStatus": "PENDING",
+      "checkInStatus": "NOT_CHECKED_IN",
+      "notes": null,
+      "checkedInAt": null,
+      "createdAt": "2024-01-15T10:00:00Z",
+      "updatedAt": "2024-01-15T10:00:00Z"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 10,
+    "total": 3,
+    "totalPages": 1
+  }
+}
+
+

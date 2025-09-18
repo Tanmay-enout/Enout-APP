@@ -1,0 +1,64 @@
+{
+  "rooms": [
+    {
+      "id": "room-1",
+      "eventId": "event-1",
+      "name": "Main Hall",
+      "capacity": 500,
+      "building": "Convention Center",
+      "floor": "Ground Floor",
+      "notes": "Main presentation hall with AV equipment",
+      "createdAt": "2024-01-15T10:00:00Z",
+      "updatedAt": "2024-01-15T10:00:00Z",
+      "assignedCount": 150,
+      "availableCapacity": 350,
+      "assignedGuests": [
+        {
+          "id": "guest-1",
+          "firstName": "John",
+          "lastName": "Doe",
+          "email": "john.doe@example.com",
+          "company": "Tech Corp",
+          "status": "CHECKED_IN",
+          "assignedAt": "2024-06-15T08:30:00Z"
+        }
+      ]
+    },
+    {
+      "id": "room-2",
+      "eventId": "event-1",
+      "name": "Room A",
+      "capacity": 100,
+      "building": "Convention Center",
+      "floor": "First Floor",
+      "notes": "Breakout room for workshops",
+      "createdAt": "2024-01-15T10:00:00Z",
+      "updatedAt": "2024-01-15T10:00:00Z",
+      "assignedCount": 75,
+      "availableCapacity": 25,
+      "assignedGuests": []
+    },
+    {
+      "id": "room-3",
+      "eventId": "event-1",
+      "name": "Room B",
+      "capacity": 50,
+      "building": "Convention Center",
+      "floor": "Second Floor",
+      "notes": "Small meeting room",
+      "createdAt": "2024-01-15T10:00:00Z",
+      "updatedAt": "2024-01-15T10:00:00Z",
+      "assignedCount": 0,
+      "availableCapacity": 50,
+      "assignedGuests": []
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 10,
+    "total": 3,
+    "totalPages": 1
+  }
+}
+
+
