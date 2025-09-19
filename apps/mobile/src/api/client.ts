@@ -94,6 +94,30 @@ export const api = {
     }>;
   }>> =>
     apiClient.get(`/messages/${id}`),
+
+  markMessageAsRead: (id: string): Promise<AxiosResponse<{ success: boolean }>> =>
+    apiClient.post(`/messages/${id}/read`),
+
+  getEvent: (id: string): Promise<AxiosResponse<{
+    id: string;
+    title: string;
+    description: string;
+    startDate: string;
+    endDate: string;
+    location: string;
+    timezone: string;
+  }>> =>
+    apiClient.get(`/events/${id}`),
+
+  getDocument: (id: string): Promise<AxiosResponse<{
+    id: string;
+    name: string;
+    url: string;
+    type: string;
+    uploadedAt: string;
+    size: number;
+  }>> =>
+    apiClient.get(`/documents/${id}`),
 };
 
 export default apiClient;

@@ -14,18 +14,17 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#FFFFFF"
+        "backgroundColor": "#007AFF"
       }
     },
     "web": {},
     "extra": {
       "apiBaseUrl": "http://localhost:3001",
-      "expoPublicUseMobileMocks": "false"
+      "expoPublicUseMobileMocks": "true"
     },
     "scheme": "enout-mobile",
     "plugins": [
-      "expo-router",
-      "expo-secure-store"
+      "expo-router"
     ]
   }
 }

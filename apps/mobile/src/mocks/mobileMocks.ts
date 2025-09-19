@@ -1,29 +1,37 @@
-import { USE_MOBILE_MOCKS } from '../config/flags';
+// Mock data and handlers for mobile app testing
+// Only used when USE_MOBILE_MOCKS is true
 
-// Types for mock data
 export interface MockUser {
   email: string;
-  phone?: string;
-  isInvited: boolean;
+  invited: boolean;
   profile: {
-    firstName: string;
-    lastName: string;
+    id: string;
+    name: string;
     city: string;
-    avatar?: string;
+    phone?: string;
+    idDocumentUploaded: boolean;
+    registrationCompleted: boolean;
+    phoneVerified: boolean;
   };
-  tasks: {
-    idUpload: 'pending' | 'completed';
-    registrationForm: 'pending' | 'completed';
-    phoneVerification: 'pending' | 'completed';
+  invitation?: {
+    id: string;
+    eventId: string;
+    eventName: string;
+    status: 'pending' | 'accepted' | 'declined';
+    createdAt: string;
+    updatedAt: string;
   };
   messages: Array<{
     id: string;
     subject: string;
     body: string;
-    sender: string;
-    isRead: boolean;
-    hasAttachment: boolean;
     createdAt: string;
+    read: boolean;
+    attachments: Array<{
+      id: string;
+      name: string;
+      url: string;
+    }>;
   }>;
   schedule: {
     eventId: string;
@@ -44,56 +52,70 @@ export interface MockUser {
 const mockUsers: Record<string, MockUser> = {
   'invited@enout.local': {
     email: 'invited@enout.local',
-    phone: '+91 99999 99999',
-    isInvited: true,
+    invited: true,
     profile: {
-      firstName: 'John',
-      lastName: 'Doe',
-      city: 'Mumbai',
-      avatar: undefined,
+      id: 'user-1',
+      name: 'John Doe',
+      city: 'San Francisco',
+      phone: undefined,
+      idDocumentUploaded: false,
+      registrationCompleted: false,
+      phoneVerified: false,
     },
-    tasks: {
-      idUpload: 'pending',
-      registrationForm: 'pending',
-      phoneVerification: 'pending',
+    invitation: {
+      id: 'inv-1',
+      eventId: 'event-1',
+      eventName: 'Phuket Offsite',
+      status: 'pending',
+      createdAt: '2024-01-15T10:00:00Z',
+      updatedAt: '2024-01-15T10:00:00Z',
     },
     messages: [
       {
         id: 'msg-1',
         subject: 'Welcome to Phuket Offsite!',
-        body: 'We\'re excited to have you join us for the Phuket Offsite. Please complete your registration and upload your ID documents.',
-        sender: 'Event Team',
-        isRead: false,
-        hasAttachment: true,
+        body: 'We\'re excited to have you join us for the Phuket Offsite. Please complete your registration and upload your ID document.',
         createdAt: '2024-01-15T10:00:00Z',
+        read: false,
+        attachments: [
+          {
+            id: 'att-1',
+            name: 'Welcome Packet.pdf',
+            url: 'https://example.com/welcome-packet.pdf',
+          },
+        ],
       },
       {
         id: 'msg-2',
-        subject: 'Schedule Update',
-        body: 'The welcome dinner has been moved to 7 PM. Please check the updated schedule.',
-        sender: 'Event Coordinator',
-        isRead: false,
-        hasAttachment: false,
+        subject: 'Event Schedule Update',
+        body: 'The schedule has been updated. Please check the latest version in the app.',
         createdAt: '2024-01-16T14:30:00Z',
+        read: false,
+        attachments: [],
       },
       {
         id: 'msg-3',
         subject: 'Transportation Details',
-        body: 'Your airport pickup is scheduled for 2 PM. Driver will contact you 30 minutes before arrival.',
-        sender: 'Logistics Team',
-        isRead: true,
-        hasAttachment: true,
-        createdAt: '2024-01-14T16:00:00Z',
+        body: 'Your transportation to the venue has been confirmed. Please arrive 15 minutes early.',
+        createdAt: '2024-01-17T09:15:00Z',
+        read: true,
+        attachments: [
+          {
+            id: 'att-2',
+            name: 'Transportation Details.pdf',
+            url: 'https://example.com/transport.pdf',
+          },
+        ],
       },
     ],
     schedule: {
-      eventId: 'phuket-offsite-2024',
+      eventId: 'event-1',
       eventName: 'Phuket Offsite',
       sessions: [
         {
           id: 'session-1',
           title: 'Welcome & Team Building',
-          description: 'Kick off the offsite with team introductions and icebreaker activities.',
+          description: 'Kick off the offsite with team building activities and introductions.',
           startTime: '2024-01-20T09:00:00Z',
           endTime: '2024-01-20T12:00:00Z',
           location: 'Main Conference Room',
@@ -101,7 +123,7 @@ const mockUsers: Record<string, MockUser> = {
         },
         {
           id: 'session-2',
-          title: 'Product Roadmap Review',
+          title: 'Product Strategy Session',
           description: 'Deep dive into our product roadmap and strategic initiatives.',
           startTime: '2024-01-20T14:00:00Z',
           endTime: '2024-01-20T17:00:00Z',
@@ -110,38 +132,20 @@ const mockUsers: Record<string, MockUser> = {
         },
         {
           id: 'session-3',
-          title: 'Welcome Dinner',
-          description: 'Casual dinner to get to know the team better.',
-          startTime: '2024-01-20T19:00:00Z',
-          endTime: '2024-01-20T22:00:00Z',
-          location: 'Beach Restaurant',
-          day: 1,
-        },
-        {
-          id: 'session-4',
           title: 'Workshop: Design Thinking',
-          description: 'Hands-on workshop to learn and apply design thinking principles.',
-          startTime: '2024-01-21T09:00:00Z',
-          endTime: '2024-01-21T12:00:00Z',
+          description: 'Hands-on workshop on design thinking methodologies.',
+          startTime: '2024-01-21T10:00:00Z',
+          endTime: '2024-01-21T16:00:00Z',
           location: 'Workshop Room A',
           day: 2,
         },
         {
-          id: 'session-5',
+          id: 'session-4',
           title: 'Team Retrospective',
           description: 'Reflect on the past quarter and plan for the future.',
-          startTime: '2024-01-21T14:00:00Z',
-          endTime: '2024-01-21T17:00:00Z',
+          startTime: '2024-01-22T09:00:00Z',
+          endTime: '2024-01-22T12:00:00Z',
           location: 'Main Conference Room',
-          day: 2,
-        },
-        {
-          id: 'session-6',
-          title: 'Beach Activities',
-          description: 'Relax and enjoy beach activities with the team.',
-          startTime: '2024-01-22T10:00:00Z',
-          endTime: '2024-01-22T16:00:00Z',
-          location: 'Beach Resort',
           day: 3,
         },
       ],
@@ -149,135 +153,97 @@ const mockUsers: Record<string, MockUser> = {
   },
 };
 
-// Mock delay to simulate network requests
-const mockDelay = (ms: number = 500) => new Promise(resolve => setTimeout(resolve, ms));
-
-// Mock API functions
-export const mobileMocks = {
-  /**
-   * Request OTP for email verification
-   */
+// Mock API handlers
+export const mockHandlers = {
+  // Auth endpoints
   async requestEmailOtp(email: string): Promise<{ success: boolean; message?: string }> {
-    if (!USE_MOBILE_MOCKS) {
-      throw new Error('Mocks are disabled');
-    }
-    
-    await mockDelay();
+    console.log(`[MOCK] Requesting email OTP for: ${email}`);
+    // Simulate network delay
+    await new Promise(resolve => setTimeout(resolve, 1000));
     return { success: true, message: 'OTP sent successfully' };
   },
 
-  /**
-   * Verify email OTP and return user status
-   */
-  async verifyEmailOtp(email: string, code: string): Promise<{ 
-    invited: boolean; 
-    accessToken?: string; 
-    refreshToken?: string;
-    user?: MockUser;
+  async verifyEmailOtp(email: string, code: string): Promise<{
+    accessToken: string;
+    refreshToken: string;
+    user: { id: string; email: string; role: string };
+    invited: boolean;
   }> {
-    if (!USE_MOBILE_MOCKS) {
-      throw new Error('Mocks are disabled');
-    }
-    
-    await mockDelay();
-    
-    // Mock OTP code
-    if (code !== '12345') {
-      throw new Error('Invalid OTP code');
-    }
+    console.log(`[MOCK] Verifying email OTP for: ${email}, code: ${code}`);
+    await new Promise(resolve => setTimeout(resolve, 1000));
     
     const user = mockUsers[email];
-    if (user) {
-      return {
-        invited: user.isInvited,
-        accessToken: `mock-access-token-${email}-${Date.now()}`,
-        refreshToken: `mock-refresh-token-${email}-${Date.now()}`,
-        user,
-      };
-    }
+    const invited = user?.invited || false;
     
-    return { invited: false };
+    return {
+      accessToken: `mock-access-token-${Date.now()}`,
+      refreshToken: `mock-refresh-token-${Date.now()}`,
+      user: {
+        id: user?.profile.id || 'mock-user-id',
+        email,
+        role: 'attendee',
+      },
+      invited,
+    };
   },
 
-  /**
-   * Request OTP for phone verification
-   */
   async requestPhoneOtp(phone: string): Promise<{ success: boolean; message?: string }> {
-    if (!USE_MOBILE_MOCKS) {
-      throw new Error('Mocks are disabled');
-    }
-    
-    await mockDelay();
-    return { success: true, message: 'OTP sent to your phone' };
+    console.log(`[MOCK] Requesting phone OTP for: ${phone}`);
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    return { success: true, message: 'OTP sent successfully' };
   },
 
-  /**
-   * Verify phone OTP
-   */
   async verifyPhoneOtp(phone: string, code: string): Promise<{ success: boolean; message?: string }> {
-    if (!USE_MOBILE_MOCKS) {
-      throw new Error('Mocks are disabled');
+    console.log(`[MOCK] Verifying phone OTP for: ${phone}, code: ${code}`);
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    // Accept any code for testing
+    if (code === '12345' || code === '123456') {
+      return { success: true, message: 'Phone verified successfully' };
     }
     
-    await mockDelay();
-    
-    // Mock OTP code
-    if (code !== '12345') {
-      throw new Error('Invalid OTP code');
-    }
-    
-    return { success: true, message: 'Phone verified successfully' };
+    return { success: false, message: 'Invalid OTP code' };
   },
 
-  /**
-   * Get messages for the current user
-   */
+  // Messages endpoints
   async getMessages(): Promise<Array<{
     id: string;
     subject: string;
     body: string;
-    sender: string;
-    isRead: boolean;
-    hasAttachment: boolean;
     createdAt: string;
+    read: boolean;
+    attachments: Array<{
+      id: string;
+      name: string;
+      url: string;
+    }>;
   }>> {
-    if (!USE_MOBILE_MOCKS) {
-      throw new Error('Mocks are disabled');
-    }
+    console.log('[MOCK] Getting messages');
+    await new Promise(resolve => setTimeout(resolve, 500));
     
-    await mockDelay();
-    
-    // Return messages for the invited user
+    // Return messages for the current user (assuming invited@enout.local for now)
     const user = mockUsers['invited@enout.local'];
     return user?.messages || [];
   },
 
-  /**
-   * Acknowledge a message
-   */
-  async ackMessage(messageId: string): Promise<{ success: boolean }> {
-    if (!USE_MOBILE_MOCKS) {
-      throw new Error('Mocks are disabled');
-    }
+  async ackMessage(id: string): Promise<{ success: boolean }> {
+    console.log(`[MOCK] Acknowledging message: ${id}`);
+    await new Promise(resolve => setTimeout(resolve, 300));
     
-    await mockDelay();
-    
-    // Mark message as read in mock data
+    // Mark message as read
     const user = mockUsers['invited@enout.local'];
     if (user) {
-      const message = user.messages.find(m => m.id === messageId);
+      const message = user.messages.find(m => m.id === id);
       if (message) {
-        message.isRead = true;
+        message.read = true;
       }
     }
     
     return { success: true };
   },
 
-  /**
-   * Get schedule for an event
-   */
-  async getSchedule(eventId: string): Promise<{
+  // Schedule endpoints
+  async getSchedule(eventId?: string): Promise<{
     eventId: string;
     eventName: string;
     sessions: Array<{
@@ -290,147 +256,100 @@ export const mobileMocks = {
       day: number;
     }>;
   }> {
-    if (!USE_MOBILE_MOCKS) {
-      throw new Error('Mocks are disabled');
-    }
-    
-    await mockDelay();
+    console.log(`[MOCK] Getting schedule for event: ${eventId}`);
+    await new Promise(resolve => setTimeout(resolve, 500));
     
     const user = mockUsers['invited@enout.local'];
     return user?.schedule || {
-      eventId,
-      eventName: 'Mock Event',
+      eventId: 'event-1',
+      eventName: 'Phuket Offsite',
       sessions: [],
     };
   },
 
-  /**
-   * Update user profile
-   */
-  async patchProfile(payload: Partial<MockUser['profile']>): Promise<{ success: boolean }> {
-    if (!USE_MOBILE_MOCKS) {
-      throw new Error('Mocks are disabled');
-    }
-    
-    await mockDelay();
-    
-    const user = mockUsers['invited@enout.local'];
-    if (user) {
-      user.profile = { ...user.profile, ...payload };
-    }
-    
-    return { success: true };
-  },
-
-  /**
-   * Upload ID document
-   */
-  async uploadIdDoc(uri: string, documentType: string = 'passport'): Promise<{ 
-    success: boolean; 
-    documentId?: string;
-    message?: string;
-  }> {
-    if (!USE_MOBILE_MOCKS) {
-      throw new Error('Mocks are disabled');
-    }
-    
-    await mockDelay(1000); // Simulate upload time
+  // Profile endpoints
+  async patchProfile(payload: {
+    name?: string;
+    city?: string;
+    phone?: string;
+  }): Promise<{ success: boolean; profile: any }> {
+    console.log(`[MOCK] Updating profile:`, payload);
+    await new Promise(resolve => setTimeout(resolve, 500));
     
     const user = mockUsers['invited@enout.local'];
     if (user) {
-      user.tasks.idUpload = 'completed';
+      if (payload.name) user.profile.name = payload.name;
+      if (payload.city) user.profile.city = payload.city;
+      if (payload.phone) user.profile.phone = payload.phone;
     }
     
-    return { 
-      success: true, 
-      documentId: `doc-${Date.now()}`,
-      message: 'ID document uploaded successfully'
+    return {
+      success: true,
+      profile: user?.profile || {},
     };
   },
 
-  /**
-   * Complete registration form
-   */
-  async completeRegistrationForm(data: any): Promise<{ success: boolean }> {
-    if (!USE_MOBILE_MOCKS) {
-      throw new Error('Mocks are disabled');
-    }
-    
-    await mockDelay();
+  async uploadIdDoc(uri: string): Promise<{ success: boolean; documentId: string }> {
+    console.log(`[MOCK] Uploading ID document: ${uri}`);
+    await new Promise(resolve => setTimeout(resolve, 2000));
     
     const user = mockUsers['invited@enout.local'];
     if (user) {
-      user.tasks.registrationForm = 'completed';
-      user.profile = { ...user.profile, ...data };
+      user.profile.idDocumentUploaded = true;
     }
     
-    return { success: true };
+    return {
+      success: true,
+      documentId: `doc-${Date.now()}`,
+    };
   },
 
-  /**
-   * Complete phone verification
-   */
-  async completePhoneVerification(phone: string): Promise<{ success: boolean }> {
-    if (!USE_MOBILE_MOCKS) {
-      throw new Error('Mocks are disabled');
-    }
-    
-    await mockDelay();
-    
+  // Task completion helpers
+  async markRegistrationCompleted(): Promise<{ success: boolean }> {
+    console.log('[MOCK] Marking registration as completed');
     const user = mockUsers['invited@enout.local'];
     if (user) {
-      user.tasks.phoneVerification = 'completed';
-      user.phone = phone;
+      user.profile.registrationCompleted = true;
     }
-    
     return { success: true };
   },
 
-  /**
-   * Get current user data
-   */
-  async getCurrentUser(): Promise<MockUser | null> {
-    if (!USE_MOBILE_MOCKS) {
-      throw new Error('Mocks are disabled');
+  async markIdUploadCompleted(): Promise<{ success: boolean }> {
+    console.log('[MOCK] Marking ID upload as completed');
+    const user = mockUsers['invited@enout.local'];
+    if (user) {
+      user.profile.idDocumentUploaded = true;
     }
-    
-    await mockDelay();
+    return { success: true };
+  },
+
+  async markPhoneVerified(): Promise<{ success: boolean }> {
+    console.log('[MOCK] Marking phone as verified');
+    const user = mockUsers['invited@enout.local'];
+    if (user) {
+      user.profile.phoneVerified = true;
+    }
+    return { success: true };
+  },
+
+  // Get current user state
+  getCurrentUser(): MockUser | null {
     return mockUsers['invited@enout.local'] || null;
   },
 
-  /**
-   * Get user tasks status
-   */
-  async getTasksStatus(): Promise<MockUser['tasks']> {
-    if (!USE_MOBILE_MOCKS) {
-      throw new Error('Mocks are disabled');
-    }
-    
-    await mockDelay();
+  // Reset user state for testing
+  resetUserState(): void {
     const user = mockUsers['invited@enout.local'];
-    return user?.tasks || {
-      idUpload: 'pending',
-      registrationForm: 'pending',
-      phoneVerification: 'pending',
-    };
+    if (user) {
+      user.profile.idDocumentUploaded = false;
+      user.profile.registrationCompleted = false;
+      user.profile.phoneVerified = false;
+      user.profile.phone = undefined;
+      // Reset message read status
+      user.messages.forEach(msg => msg.read = false);
+    }
   },
 };
 
-// Export individual functions for convenience
-export const {
-  requestEmailOtp,
-  verifyEmailOtp,
-  requestPhoneOtp,
-  verifyPhoneOtp,
-  getMessages,
-  ackMessage,
-  getSchedule,
-  patchProfile,
-  uploadIdDoc,
-  completeRegistrationForm,
-  completePhoneVerification,
-  getCurrentUser,
-  getTasksStatus,
-} = mobileMocks;
-
+export default mockHandlers;
 
